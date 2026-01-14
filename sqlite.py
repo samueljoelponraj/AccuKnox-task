@@ -1,0 +1,11 @@
+import sqlite3
+conn = sqlite3.connect("hello1.db")
+cur = conn.cursor()
+student=''' CREATE TABLE STUDENT(REGNO INT PRIMARY KEY,NAME VARCHAR(50),PHONE INTEGER,EMAIL VARCHAR(50) ) '''
+testscore ='''CREATE TABLE TESTSCORE(REGNO INT PRIMARY KEY,TAMIL INTEGER, ENGLISH INTEGER, MATHS INTEGER,SCIENCE INTEGER,SOCIAL INTEGER) '''
+book ='''CREATE TABLE BOOK(BOOKD INTEGER PRIMARY KEY AUTOINCREMENT,
+AUTHOR VARCHAR (100),YEAR INT, TITLE VARCHAR(100) )'''
+cur.execute(student)
+cur.execute(testscore)
+cur.execute(book)
+conn.commit()
